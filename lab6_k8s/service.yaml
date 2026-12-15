@@ -1,0 +1,31 @@
+apiVersion: v1
+kind: Service
+metadata:
+  creationTimestamp: "2026-12-15T18:48:51Z"
+  labels:
+    app: flask-app
+  name: flask-app
+  namespace: default
+  resourceVersion: "1559"
+  uid: 3870f1a3-d4af-479d-b89f-dafecc500b4e
+spec:
+  allocateLoadBalancerNodePorts: true
+  clusterIP: 10.106.186.100
+  clusterIPs:
+  - 10.106.186.100
+  externalTrafficPolicy: Cluster
+  internalTrafficPolicy: Cluster
+  ipFamilies:
+  - IPv4
+  ipFamilyPolicy: SingleStack
+  ports:
+  - nodePort: 31422
+    port: 5000
+    protocol: TCP
+    targetPort: 5000
+  selector:
+    app: flask-app
+  sessionAffinity: None
+  type: LoadBalancer
+status:
+  loadBalancer: {}

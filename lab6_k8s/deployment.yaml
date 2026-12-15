@@ -1,0 +1,68 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    deployment.kubernetes.io/revision: "4"
+  creationTimestamp: "2026-12-15T18:48:51Z"
+  generation: 4
+  labels:
+    app: flask-app
+  name: flask-app
+  namespace: default
+  resourceVersion: "1972"
+  uid: 202438e6-dfaa-4ccc-a5bf-8d59e112725a
+spec:
+  progressDeadlineSeconds: 600
+  replicas: 1
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app: flask-app
+  strategy:
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+    type: RollingUpdate
+  template:
+    metadata:
+      labels:
+        app: flask-app
+    spec:
+      containers:
+      - env:
+        - name: APP_MESSAGE
+          valueFrom:
+            configMapKeyRef:
+              key: APP_MESSAGE
+              name: flask-config
+        image: flask-k8s-app:v2
+        imagePullPolicy: Never
+        name: flask-k8s-app
+        resources: {}
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: File
+      dnsPolicy: ClusterFirst
+      restartPolicy: Always
+      schedulerName: default-scheduler
+      securityContext: {}
+      terminationGracePeriodSeconds: 30
+status:
+  availableReplicas: 1
+  conditions:
+  - lastTransitionTime: "2026-12-15T18:48:52Z"
+    lastUpdateTime: "2026-12-15T18:48:52Z"
+    message: Deployment has minimum availability.
+    reason: MinimumReplicasAvailable
+    status: "True"
+    type: Available
+  - lastTransitionTime: "2026-12-15T18:48:51Z"
+    lastUpdateTime: "2026-12-15T18:53:56Z"
+    message: ReplicaSet "flask-app-7f66bcd8db" has successfully progressed.
+    reason: NewReplicaSetAvailable
+    status: "True"
+    type: Progressing
+  observedGeneration: 4
+  readyReplicas: 1
+  replicas: 1
+  terminatingReplicas: 0
+  updatedReplicas: 1

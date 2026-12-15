@@ -1,0 +1,10 @@
+apiVersion: v1
+data:
+  APP_MESSAGE: Deployed_via_Minikube
+kind: ConfigMap
+metadata:
+  creationTimestamp: "2026-12-15T18:48:51Z"
+  name: flask-config
+  namespace: default
+  resourceVersion: "1530"
+  uid: defa6ed8-e6da-46ab-961c-4c98679cc3df
